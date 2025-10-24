@@ -6,15 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "migrate": "npx sequelize-cli db:migrate --config sequelizeConfig.js --migrations-path src/db/migrations",
+    "migrate:undo": "npx sequelize-cli db:migrate:undo --config sequelizeConfig.js --migrations-path src/db/migrations"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
+    "next": "16.0.0",
+    "pg": "^8.16.3",
+    "pg-hstore": "^2.3.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "next": "16.0.0"
+    "sequelize": "^6.37.7"
   },
   "devDependencies": {
     "eslint": "^9",
-    "eslint-config-next": "16.0.0"
+    "eslint-config-next": "16.0.0",
+    "sequelize-cli": "^6.6.3"
   }
 }
